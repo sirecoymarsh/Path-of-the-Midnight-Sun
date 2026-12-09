@@ -1,25 +1,48 @@
-﻿# Path of the Midnight Sun Korean Patch
+﻿# Path of the Midnight Sun (《백야의 여로》) 한국어 패치
 
-Korean patch packages prepared from the local Codex localization work.
+Steam 정식판(*Path of the Midnight Sun*, AppID `1969060`)용 비공식 **통합 한국어 패치**입니다. 시나리오 전면 재번역, 대사·지도·퀘스트 용어 정합화, 한국어 그래픽 에셋 69종, 한국어 글꼴 매핑을 단일 패키지로 묶었습니다. 원본 게임·실행 파일·엔진 스크립트·세이브 파일은 포함하지 않습니다.
 
-## Packages
+[최신 패치 다운로드 (GitHub 릴리즈 페이지)](https://github.com/sirecoymarsh/Path-of-the-Midnight-Sun/releases)
 
-Apply in this order unless a later consolidated installer is provided:
+## 미리보기
 
-1. `releases/Path_of_the_Midnight_Sun_runtime_lookup_hotfix_20260721.zip`
-   - Runtime lookup/name/location-choice safety hotfix.
-2. `releases/Path_of_the_Midnight_Sun_contextual_choices_20260721_133723.zip`
-   - Contextual retranslation for awkward choice/dialogue-option strings.
-3. `releases/Path_of_the_Midnight_Sun_item_descriptions_20260721_145021.zip`
-   - Korean item description strings and QA manifest.
+![대화창 및 메뉴 UI 한국어화](./assets/preview_ui_dialogue.jpg)
 
-Each zip contains its own README/install/restore scripts and manifest files.
+| 세계지도 (아르비움 전도) | CG 갤러리 UI |
+| :---: | :---: |
+| ![아르비움 세계지도](./assets/preview_world_map.jpg) | ![CG 갤러리](./assets/preview_cg_gallery.jpg) |
 
-## Verification
+## 설치 방법 (3초 복사 · 별도 설치기 없음)
 
-Check package hashes against `SHA256SUMS.txt` before distribution.
+1. 게임을 종료합니다.
+2. Steam 라이브러리에서 **Path of the Midnight Sun** 우클릭 → **관리 → 로컬 파일 탐색**으로 게임 폴더를 엽니다.
+3. [GitHub 릴리즈 페이지](https://github.com/sirecoymarsh/Path-of-the-Midnight-Sun/releases)에서 최신 패치 파일을 받아 압축을 풉니다.
+4. 압축을 푼 폴더 안의 **`resources` 폴더를 게임 폴더에 그대로 복사해 덮어씁니다.** *(기존 `resources` 폴더와 병합·덮어쓰기)*
+5. 평소처럼 Steam에서 게임을 실행합니다.
 
-## Notes
+> `Game.exe`, `main.js`, `index.html`, `ENGINE.js`, `SCRIPTS.js` 및 세이브 파일은 전혀 건드리지 않습니다.
 
-- Reports and QA notes are under `docs/`.
-- This repository preserves the release packages exactly as generated in the workspace.
+## 원본 복원 방법
+
+- Steam 라이브러리 → **속성 → 설치된 파일 → 게임 파일 무결성 검사**를 실행하면 순정 영문판 상태로 즉시 복원됩니다.
+
+## 2026.12.09 통합 완전체 포함 내역 (총 1,659개 파일)
+
+기존 `v2026.07.21`의 3분할 부분 핫픽스 방식을 폐기하고, 7월~9월 말까지의 모든 번역·재번역·재검수·그래픽 작업을 **단일 통합 복사판**으로 정리했습니다.
+
+- **한국어 시나리오·시스템 데이터 (`1,589`개 `.json.js`, 전수 JSON 구문 검증 완료)**:
+  - 전체 13,864개 필수 번역 대상 반영 (Gemini 전면 재번역 기반)
+  - 2026-09-04 대사 ↔ 지도 ↔ 퀘스트 표기 분기 **84그룹(580건) 전수 통일** 및 용어집 139항목 잠금 반영
+  - 2026-09-08 재검수 교정 **369개 표시 필드** 반영
+  - 엔진 내부 영어 조회키(quest lookup key) 보존으로 기존 세이브 호환성 유지
+- **한국어 그래픽 에셋 (`69`개 `.png` / `.jpg`, 전수 이미지 무결성 검증 완료)**:
+  - 세계지도 6종(아르비움 전도 + 5개 지역 하이라이트)
+  - 튜토리얼 이미지 19종(원규격 재제작 및 속성·수치 오류 7건 교정)
+  - 엔딩 크레딧 21종
+  - 타이틀 로고·게임오버·상점 UI·전투 페이즈·엑스트라·CG 갤러리·팁·로딩·배경/아이콘 23종
+- **한국어 글꼴 매핑 (`resources/app/resources/fonts.css`)**:
+  - 영문 원작 글꼴은 유지하면서 한글 구간(`unicode-range`)만 `Noto Serif KR` / `Pretendard` / `Noto Sans KR` / `맑은 고딕(Malgun Gothic)`으로 자동 표시
+
+## 권리 고지
+
+게임과 원본 에셋·음악·이미지의 권리는 원 권리자에게 있으며, 원본 게임을 보유한 사용자를 위한 비공식 패치입니다. 상세 안내는 `ASSET_NOTICE.md`를 참고해 주세요.
